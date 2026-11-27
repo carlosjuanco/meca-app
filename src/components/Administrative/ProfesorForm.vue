@@ -33,7 +33,8 @@ export default defineComponent({
       handleErrors,
       phoneTransform,
       convertDate,
-      convertReverseDate
+      convertReverseDate,
+      removeDisallowedCharacters
     } = helpers()
     let loading = ref(false)
     // Crear un contador para la key
@@ -55,12 +56,7 @@ export default defineComponent({
       id: number(),
       name: string()
         .required('El nombre es obligatorio')
-        .max(20, 'El nombre debe tener como máximo 20 caracteres')
-        // chat en deepseek: https://chat.deepseek.com/share/lsaohkcaj7ysj89pee
-        .matches(
-          /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/,
-          'El nombre solo puede contener letras y espacios'
-        ),
+        .max(20, 'El nombre debe tener como máximo 20 caracteres'),
       paternal_surname: string()
         .required('El apellido paterno es obligatorio')
         .max(20, 'El apellido paterno debe tener como máximo 20 caracteres'),
@@ -176,6 +172,18 @@ export default defineComponent({
       event.target.value = formatted
     }
 
+    // Manejar el input de tipo texto en tiempo real
+    const handleTextTypeInput = (event: { [key: string]: any }, handleChange: any) => {
+      const rawValue = event.target.value
+      const formatted = removeDisallowedCharacters(rawValue)
+      
+       // ACTUALIZACIÓN CLAVE: Actualizar el valor del campo con el formato
+      handleChange(formatted)
+      
+      // También actualizar el valor en vee-validate
+      event.target.value = formatted
+    }
+
     const save = async (values: DataModel) => {
       loading.value = true
       try {
@@ -266,7 +274,8 @@ export default defineComponent({
       schools,
       getAllTheSchools,
       communities,
-      handlePhoneInput
+      handlePhoneInput,
+      handleTextTypeInput
     }
   }
 })
@@ -302,11 +311,12 @@ export default defineComponent({
       
               <div class="field">
                 <label class="label">Nombre</label>
-                <Field name="name" v-slot="{ value, handleChange, handleBlur }"
+                <Field name="name" v-slot="{ value, handleChange, handleBlur, field }"
                 >
                   <input 
                     :value="value"
-                    @input="handleChange"
+                    v-bind="field"
+                    @input="(e) => handleTextTypeInput(e, handleChange)"
                     @blur="handleBlur"
                     ref="firstInput"
                     type="text"
