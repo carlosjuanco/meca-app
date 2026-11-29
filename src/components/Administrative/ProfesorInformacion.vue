@@ -94,8 +94,7 @@ export default defineComponent({
             <label class="label">R.F.C.</label>
             <label class="input has-background-light" v-text="data.rfc"></label>
           </div>
-        </div>
-        <div class="column">
+
           <div class="field">
             <label class="label">Sexo</label>
             <label class="input has-background-light" v-text="data.gender"></label>
@@ -111,6 +110,14 @@ export default defineComponent({
             <label class="input has-background-light" v-text="data.funcion"></label>
           </div>
 
+        </div>
+        <div class="column">
+          <div class="field">
+            <label class="label">Comunidad</label>
+            <label class="input has-background-light" 
+              v-text="data.school ? data.school.community.name : ''"></label>
+          </div>
+
           <div class="field">
             <label class="label">Escuela</label>
             <label class="input has-background-light" v-text="data.school ? data.school.name : ''"></label>
@@ -120,8 +127,7 @@ export default defineComponent({
             <label class="label">Teléfono</label>
             <label class="input has-background-light" v-text="data.telephone"></label>
           </div>
-        </div>
-        <div class="column">
+
           <div class="field">
             <label class="label">Motivo</label>
             <label class="input has-background-light" v-text="data.motivo"></label>
@@ -137,6 +143,9 @@ export default defineComponent({
             <label class="input has-background-light" v-text="data.study_profile"></label>
           </div>
 
+        </div>
+        <div class="column">
+        
           <div class="field">
             <label class="label">Lengua</label>
             <label class="input has-background-light" v-text="data.language"></label>
