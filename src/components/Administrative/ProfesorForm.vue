@@ -330,10 +330,16 @@ export default defineComponent({
               <div class="field">
                 <label class="label">Apellido paterno</label>
                 <Field name="paternal_surname"
-                  type="text"
-                  placeholder="Apellido paterno"
-                  class="input"
+                  v-slot="{ value, handleChange, field }"
                 >
+                  <input 
+                    :value="value"
+                    v-bind="field"
+                    @input="(e) => handleTextTypeInput(e, handleChange)"
+                    type="text"
+                    class="input"
+                    placeholder="Apellido paterno"
+                  />
                 </Field>
                 <ErrorMessage name="paternal_surname" class="tag is-warning"/>
               </div>
@@ -341,10 +347,16 @@ export default defineComponent({
               <div class="field">
                 <label class="label">Apellido materno</label>
                 <Field name="maternal_surname"
-                  type="text"
-                  placeholder="Apellido materno"
-                  class="input"
+                  v-slot="{ value, handleChange, field }"
                 >
+                  <input 
+                    :value="value"
+                    v-bind="field"
+                    @input="(e) => handleTextTypeInput(e, handleChange)"
+                    type="text"
+                    class="input"
+                    placeholder="Apellido materno"
+                  />
                 </Field>
                 <ErrorMessage name="maternal_surname" class="tag is-warning"/>
               </div>
