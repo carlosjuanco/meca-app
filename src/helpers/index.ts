@@ -356,7 +356,7 @@ const helpers = () => {
      */
 
     function removeDisallowedCharacters (nameFiel: string): string {
-      return nameFiel.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '')
+      return nameFiel.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ´\s]/g, '')
     }
 
     return {
