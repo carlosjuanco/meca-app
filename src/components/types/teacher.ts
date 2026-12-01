@@ -43,7 +43,7 @@ export type DataModel = {
   language_variant?: string | undefined;
   school_id: number;
   school?: School;
-  community_id?: number | string
+  community_id?: number
   animateDisappearRow?: boolean;
   hideRow?: boolean;
 }

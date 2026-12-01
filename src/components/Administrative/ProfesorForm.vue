@@ -227,7 +227,7 @@ export default defineComponent({
           date = convertReverseDate(props.data.date_of_entry_into_the_sep)
         }
 
-        let community: number | string = ""
+        let community: number = 0
         if(props.data.school){
           community = props.data.school.community_id
           getAllTheSchools(community)
