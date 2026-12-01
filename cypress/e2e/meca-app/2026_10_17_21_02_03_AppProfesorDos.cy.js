@@ -56,6 +56,67 @@ describe('Componente AppProfesor - Validaciones y cierre', () => {
     cerrarSesion()
   }
 
+  // --- Renderizado del formulario dentro del modal ---
+
+  it('debe mostrar la etiqueta "Perfil de estudios" dentro del modal', () => {
+    abrirModal()
+    cy.get(".modal-card-body .field .label").should('contain', 'Perfil de estudios')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar la lista desplegable (select) para seleccionar un perfil de estudios', () => {
+    abrirModal()
+    // El cuarto select es el de Perfil de estudios
+    cy.get(".modal-card-body select").eq(4).should('exist')
+    // Verificar que tiene la opción por defecto
+    cy.get(".modal-card-body select").eq(4).find('option').first().should('contain', 'Seleccione un perfil de estudios')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar la etiqueta "Lengua" dentro del modal', () => {
+    abrirModal()
+    cy.get(".modal-card-body .field .label").should('contain', 'Lengua')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar la lista desplegable (select) para seleccionar una lengua', () => {
+    abrirModal()
+    // El quinto select es el de Lengua
+    cy.get(".modal-card-body select").eq(5).should('exist')
+    // Verificar que tiene la opción por defecto
+    cy.get(".modal-card-body select").eq(5).find('option').first().should('contain', 'Selecciona una lengua')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar la etiqueta "Variante de lengua" dentro del modal', () => {
+    abrirModal()
+    cy.get(".modal-card-body .field .label").should('contain', 'Variante de lengua')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar la lista desplegable (select) para seleccionar una variante de lengua', () => {
+    abrirModal()
+    // El sexto select es el de Variante de lengua
+    cy.get(".modal-card-body select").eq(6).should('exist')
+    // Verificar que tiene la opción por defecto
+    cy.get(".modal-card-body select").eq(6).find('option').first().should('contain', 'Selecciona una variante')
+    cerrarModalYSesion()
+  })
+
+  // --- Acciones del modal ---
+  it('debe mostrar el botón "Guardar" dentro del modal', () => {
+    abrirModal()
+    cy.get(".modal-card-foot .buttons .button.is-link").should('contain', 'Guardar')
+    cy.get(".modal-card-foot .buttons .button.is-link").should('not.be.disabled')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar el botón "Cancelar" dentro del modal', () => {
+    abrirModal()
+    cy.get(".modal-card-foot .buttons .button").contains('Cancelar').should('exist')
+    cerrarModalYSesion()
+  })
+
   // ==================== VALIDACIONES DEL FORMULARIO ====================
 
   it('debe mostrar los mensajes de error de campos obligatorios al guardar vacío', () => {
@@ -72,6 +133,8 @@ describe('Componente AppProfesor - Validaciones y cierre', () => {
     cy.contains('.tag.is-warning', 'El sexo debe ser uno de los siguientes valores: Hombre o Mujer')
     cy.contains('.tag.is-warning', 'La Clave presupuestal es obligatorio')
     cy.contains('.tag.is-warning', 'La función es obligatorio')
+    cy.contains('.tag.is-warning', 'Selecciona una comunidad')
+    cy.contains('.tag.is-warning', 'Selecciona una escuela')
     cy.contains('.tag.is-warning', 'El teléfono es requerido')
 
     cerrarModalYSesion()
@@ -144,6 +207,41 @@ describe('Componente AppProfesor - Validaciones y cierre', () => {
     cy.get(".modal-card-foot .buttons .button.is-link").contains('Guardar').click()
 
     cy.contains('.tag.is-warning', 'Debe tener el formato: 123 456 7890').should('be.visible')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar solo 3 escuelas al seleccionar la comunidad "El Duraznal"', () => {
+    abrirModal()
+
+    // Interceptar la petición que trae las comunidad
+    cy.intercept('GET', '**/communities**').as('getComunidades')
+
+    // Esperar a que la petición termine y el DOM se actualice
+    cy.wait('@getComunidades')
+
+    // 1. Seleccionar la comunidad "El Duraznal" en el tercer select (índice 2)
+    cy.get('.modal-card-body select').eq(2).select('El Duraznal')
+
+    // Interceptar la petición que trae las escuelas de la comunidad "El Duraznal"
+    cy.intercept('GET', '**/allSchoolsThatBelongToACommunity/7**').as('getEscuelas')
+
+    // Esperar a que la petición termine y el DOM se actualice
+    cy.wait('@getEscuelas')
+
+
+    // 2. El cuarto select (índice 3) es el de escuela. Verificar sus opciones.
+    cy.get('.modal-card-body select').eq(3).find('option').then($options => {
+      // Extraemos los textos de las opciones, eliminando espacios en blanco
+      const textos = [...$options].map(opt => opt.textContent.trim())
+
+      // Verificamos que las opciones sean exactamente las tres escuelas esperadas
+      // 4 opciones por "<option value="" disabled>Selecciona una escuela</option>"
+      expect(textos).to.have.length(4)
+      expect(textos).to.include('Cuauhtemoc')
+      expect(textos).to.include('Leona Vicario')
+      expect(textos).to.include('Educación Inicial')
+    })
+
     cerrarModalYSesion()
   })
 

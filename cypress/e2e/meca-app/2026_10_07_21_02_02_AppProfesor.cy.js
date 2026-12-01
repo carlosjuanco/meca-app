@@ -228,6 +228,21 @@ describe('Componente AppProfesor', () => {
     cerrarModalYSesion()
   })
 
+  it('debe mostrar la etiqueta "Comunidad" dentro del modal', () => {
+    abrirModal()
+    cy.get(".modal-card-body .field .label").should('contain', 'Comunidad')
+    cerrarModalYSesion()
+  })
+
+  it('debe mostrar la lista desplegable (select) para seleccionar una comunidad', () => {
+    abrirModal()
+    // El tercer select es el de la comunidad
+    cy.get(".modal-card-body select").eq(2).should('exist')
+    // Verificar que tiene la opción por defecto
+    cy.get(".modal-card-body select").eq(2).find('option').first().should('contain', 'Selecciona una comunidad')
+    cerrarModalYSesion()
+  })
+
   it('debe mostrar la etiqueta "Escuela" dentro del modal', () => {
     abrirModal()
     cy.get(".modal-card-body .field .label").should('contain', 'Escuela')
@@ -236,10 +251,10 @@ describe('Componente AppProfesor', () => {
 
   it('debe mostrar la lista desplegable (select) para seleccionar una escuela', () => {
     abrirModal()
-    // El tercer select es el de Escuela
-    cy.get(".modal-card-body select").eq(2).should('exist')
+    // El cuarto select es el de Escuela
+    cy.get(".modal-card-body select").eq(3).should('exist')
     // Verificar que tiene la opción por defecto
-    cy.get(".modal-card-body select").eq(2).find('option').first().should('contain', 'Selecciona una escuela')
+    cy.get(".modal-card-body select").eq(3).find('option').first().should('contain', 'Selecciona una escuela')
     cerrarModalYSesion()
   })
 
@@ -279,65 +294,6 @@ describe('Componente AppProfesor', () => {
     abrirModal()
     cy.get(".modal-card-body input[type='date']").should('exist')
     cy.get(".modal-card-body input[type='date']").should('have.attr', 'placeholder', 'Fecha de ingreso a la SEP')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar la etiqueta "Perfil de estudios" dentro del modal', () => {
-    abrirModal()
-    cy.get(".modal-card-body .field .label").should('contain', 'Perfil de estudios')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar la lista desplegable (select) para seleccionar un perfil de estudios', () => {
-    abrirModal()
-    // El cuarto select es el de Perfil de estudios
-    cy.get(".modal-card-body select").eq(3).should('exist')
-    // Verificar que tiene la opción por defecto
-    cy.get(".modal-card-body select").eq(3).find('option').first().should('contain', 'Seleccione un perfil de estudios')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar la etiqueta "Lengua" dentro del modal', () => {
-    abrirModal()
-    cy.get(".modal-card-body .field .label").should('contain', 'Lengua')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar la lista desplegable (select) para seleccionar una lengua', () => {
-    abrirModal()
-    // El quinto select es el de Lengua
-    cy.get(".modal-card-body select").eq(4).should('exist')
-    // Verificar que tiene la opción por defecto
-    cy.get(".modal-card-body select").eq(4).find('option').first().should('contain', 'Selecciona una lengua')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar la etiqueta "Variante de lengua" dentro del modal', () => {
-    abrirModal()
-    cy.get(".modal-card-body .field .label").should('contain', 'Variante de lengua')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar la lista desplegable (select) para seleccionar una variante de lengua', () => {
-    abrirModal()
-    // El sexto select es el de Variante de lengua
-    cy.get(".modal-card-body select").eq(5).should('exist')
-    // Verificar que tiene la opción por defecto
-    cy.get(".modal-card-body select").eq(5).find('option').first().should('contain', 'Selecciona una variante')
-    cerrarModalYSesion()
-  })
-
-  // --- Acciones del modal ---
-  it('debe mostrar el botón "Guardar" dentro del modal', () => {
-    abrirModal()
-    cy.get(".modal-card-foot .buttons .button.is-link").should('contain', 'Guardar')
-    cy.get(".modal-card-foot .buttons .button.is-link").should('not.be.disabled')
-    cerrarModalYSesion()
-  })
-
-  it('debe mostrar el botón "Cancelar" dentro del modal', () => {
-    abrirModal()
-    cy.get(".modal-card-foot .buttons .button").contains('Cancelar').should('exist')
     cerrarModalYSesion()
   })
 })
