@@ -338,6 +338,27 @@ const helpers = () => {
         return `${anio}-${mes}-${dia}`;
     }
 
+    /*
+     * Elimina caracteres no permitidos.
+     *
+     * Esta función está diseñada para restringir la entrada de caracteres no válidos
+     * en un campo de texto (input), bloqueando el ingreso de números (del 0 al 9)
+     * y símbolos especiales (como °!#$%&/()=¿?¡).
+     *
+     * @param nameFiel - nameFiel texto que ha capturado el usuario
+     * @returns String sin números o simbolos especiales
+     *
+     * @example
+     * // Uso básico
+     * const resultado = removeDisallowedCharacters("juan123");
+     * console.log(resultado); // "juan"
+     *
+     */
+
+    function removeDisallowedCharacters (nameFiel: string): string {
+      return nameFiel.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ´\s]/g, '')
+    }
+
     return {
         handleRequest,
         handleErrors,
@@ -347,7 +368,8 @@ const helpers = () => {
         handleMultipleRequests,
         phoneTransform,
         convertDate,
-        convertReverseDate
+        convertReverseDate,
+        removeDisallowedCharacters
     }
 }
 
