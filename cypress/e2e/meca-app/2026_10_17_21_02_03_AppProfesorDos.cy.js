@@ -56,6 +56,29 @@ describe('Componente AppProfesor - Validaciones y cierre', () => {
     cerrarSesion()
   }
 
+  const abrirModalInformacionProfesor = () => {
+    navegarAProfesores()
+    // Obtenemos el input de búsqueda
+    cy.get('.control.is-expanded').find("input[type='text']").type('pedro')
+
+    // Interceptar la petición que trae las comunidad
+    cy.intercept('GET', '**/teachers/10/pedro**').as('getBusquedaPedro')
+
+    // Esperar a que la petición termine y el DOM se actualice
+    cy.wait('@getBusquedaPedro')
+
+    // El botón para abrir el modal "información de profesor" es el 1, porque 
+    // el índice comienza en 0
+    cy.get(".button.is-info").eq(1).click()
+    cy.get(".modal.data-profesor-informacion-modal").should('have.class', 'is-active')
+  }
+
+  const cerrarModalInformacionProfesorYSesion = () => {
+    // { force: true } va dentro del click porque no es un botón
+    cy.get(".modal .data-profesor-informacion-modal-background").click({ force: true })
+    cerrarSesion()
+  }
+
   // --- Renderizado del formulario dentro del modal ---
 
   it('debe mostrar la etiqueta "Perfil de estudios" dentro del modal', () => {
@@ -267,5 +290,16 @@ describe('Componente AppProfesor - Validaciones y cierre', () => {
     cy.get(".modal .data-profesor-form-modal-background").click({ force: true })
     cy.get(".modal").should('not.have.class', 'is-active')
     cerrarSesion()
+  })
+
+  // ==== RENDERIZADO DEL MODAL MOSTRAR INFORMACIÓN DEL PROFESOR ====
+
+  it('Validar que la etiqueta "Comunidad" esté presente', () => {
+    abrirModalInformacionProfesor()
+    
+    cy.get(".modal-card-body .label").should('contain', 'Comunidad')
+    cy.get(".modal-card-body .input.has-background-light").should('contain', 'San Juan Monte Flor')
+    
+    cerrarModalInformacionProfesorYSesion()
   })
 })
