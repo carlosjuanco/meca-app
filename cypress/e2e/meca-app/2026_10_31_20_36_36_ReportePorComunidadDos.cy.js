@@ -131,4 +131,22 @@ describe('Componente ReportePorComunidad - Modal Información del Profesor', () 
     cerrarModalDetallesComunidad()
     cerrarSesion()
   })
+
+  // RENDERIZADO DEL MODAL MOSTRAR INFORMACIÓN DEL PROFESOR, EN EL COMPONENTE "REPORTE POR COMUNIDAD"
+
+  it('Validar que la etiqueta "Comunidad" esté presente', () => {
+    abrirModalInformacionProfesor('San Juan Monte Flor')
+    
+    cy.get(".modal-card-body .label").should('contain', 'Comunidad')
+    
+    cerrarModalInformacionProfesorYSesion()
+  })
+
+  it('Validar que mostramos la comunidad "San Juan Monte Flor", cuando es el profesor "Pedro"', () => {
+    abrirModalInformacionProfesor('San Juan Monte Flor')
+    
+    cy.get(".modal-card-body .input.has-background-light").should('contain', 'San Juan Monte Flor')
+    
+    cerrarModalInformacionProfesorYSesion()
+  })
 })

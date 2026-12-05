@@ -298,6 +298,13 @@ describe('Componente AppProfesor - Validaciones y cierre', () => {
     abrirModalInformacionProfesor()
     
     cy.get(".modal-card-body .label").should('contain', 'Comunidad')
+    
+    cerrarModalInformacionProfesorYSesion()
+  })
+
+  it('Validar que mostramos la comunidad "San Juan Monte Flor", cuando es el profesor "Pedro"', () => {
+    abrirModalInformacionProfesor()
+    
     cy.get(".modal-card-body .input.has-background-light").should('contain', 'San Juan Monte Flor')
     
     cerrarModalInformacionProfesorYSesion()
